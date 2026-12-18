@@ -1,3 +1,6 @@
+import {cart} from '../data/cart.js';
+import {products} from '../data/producrs.js'
+
 let productsHTML = '';
 
 products.forEach((product) => {
