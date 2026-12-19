@@ -1,0 +1,23 @@
+import {cart} from '../../data/cart.js';
+import {getProduct} from '../../data/products.js';
+import {getDeliveryOption} from '../../data/deliveryOptions.js';
+
+  
+export function renderPayments() {
+    let productPriceCents = 0;
+    let shippingPriceCents = 0;
+
+
+    cart.forEach((cartItem) => {
+        const product = getProduct(cartItem.productId);
+        productPriceCents += product.priceCents * cartItem.quantity;
+
+        const deliveryOption = getDeliveryOption(
+            cartItem.deliveryOptionId || cartItem.deliveryOptionID
+        );
+        shippingPriceCents += deliveryOption.priceCents;
+    });
+
+    console.log(productPriceCents);
+    console.log(shippingPriceCents);
+}
